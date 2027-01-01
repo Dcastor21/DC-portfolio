@@ -1,10 +1,4 @@
-/**
- * ─────────────────────────────────────────────────────────────
- *  EDIT THIS FILE FIRST.
- *  Everything identity-related lives here so you never have to
- *  grep through components to find a hardcoded name or link.
- * ─────────────────────────────────────────────────────────────
- */
+/** Site-wide identity, metadata and section toggles. Page content is in Sanity. */
 
 export const siteConfig = {
   /** Shown in the hero, nav, and <title>. */
@@ -17,30 +11,20 @@ export const siteConfig = {
     "But Loves Design More",
   ],
 
-  /** Short line under your name on the About section. */
-  tagline: "Building things for the web.",
-
   email: "contact@dcastor.dev",
   phone: "",
   location: "Atlanta, GA United States",
 
   /** Canonical URL. Used for metadata, sitemap, and OG tags. */
-  url: "https://dcastor.dev",
+  url: "https://www.dcastor.dev",
 
   /** Resume page linked from the hero. Leave empty to hide the button. */
   resumePath: "/resume",
 
-  socials: {
-    github: "https://github.com/Dcastor21",
-    linkedin: "https://linkedin.com/in/darnel-c",
-    twitter: "",
-    youtube: "",
-  },
-
   meta: {
-    title: "Darnel Castor | Portfolio",
+    title: "Darnel Castor | AI Engineer",
     description:
-      "Portfolio showcasing my projects, skills, certifications, and experience.",
+      "AI Engineer in Atlanta. Projects, experience, skills and certifications.",
     /** Path inside /public — 1200x630 recommended. */
     ogImage: "/og.png",
   },
@@ -55,5 +39,3 @@ export const siteConfig = {
     contact: true,
   },
 } as const;
-
-export type SiteConfig = typeof siteConfig;
