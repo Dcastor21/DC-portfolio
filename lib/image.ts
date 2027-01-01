@@ -1,25 +1,26 @@
-/**
- * Image URL resolver.
- *
- * The existing code calls `urlFor(x).url()` from sanity.ts, which assumes
- * every image is a Sanity asset reference. Mock content uses plain URL
- * strings, so this shim passes those through untouched and delegates
- * everything else to the real image builder.
- *
- * Migration: replace `import { urlFor } from "../sanity"` with
- * `import { imageUrl } from "../lib/image"` in components, and change
- * `urlFor(img).url()` to `imageUrl(img)`.
- */
-
 import { urlFor } from "../sanity";
+import type { Skill, Technology } from "../typings";
 
-export function imageUrl(source: unknown, fallback = "/placeholder.svg"): string {
-  if (!source) return fallback;
+const FALLBACK = "/placeholder.svg";
+
+/**
+ * Resolves a Sanity image, or a plain URL such as a Credly badge, to a src.
+ *
+ * `displayWidth` is the largest CSS width the image is shown at. Sanity's CDN
+ * resizes to twice that for high-density screens and picks a modern format.
+ */
+export function imageUrl(source: unknown, displayWidth: number): string {
+  if (!source) return FALLBACK;
   if (typeof source === "string") return source;
 
   try {
-    return urlFor(source).url() ?? fallback;
+    return urlFor(source).width(displayWidth * 2).fit("max").auto("format").url() ?? FALLBACK;
   } catch {
-    return fallback;
+    return FALLBACK;
   }
+}
+
+/** Icon for a skill: its devicon if one is set in Sanity, else its image. */
+export function techIconUrl(tech: Skill | Technology, displayWidth: number): string {
+  return tech.devicon ? `/devicons/${tech.devicon}.svg` : imageUrl(tech.image, displayWidth);
 }

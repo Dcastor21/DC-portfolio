@@ -26,7 +26,7 @@ export default function Hero({ pageInfo }: Props) {
 
       <img
         className="relative rounded-full h-32 w-32 mx-auto object-cover"
-        src={imageUrl(pageInfo?.heroImage)}
+        src={imageUrl(pageInfo?.heroImage, 128)}
         alt=""
       />
 

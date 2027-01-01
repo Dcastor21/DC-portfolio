@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import React from "react";
-import { imageUrl } from "../lib/image";
+import { imageUrl, techIconUrl } from "../lib/image";
 import { Project } from "../typings";
 
 type Props = { projects: Project[] };
@@ -29,8 +29,9 @@ export default function Projects({ projects }: Props) {
               transition={{ duration: 1.2 }}
               viewport={{ once: true }}
               className=" h-28 xl:h-80 md:h-72 object-contain"
-              src={imageUrl(project?.image)}
-              alt=""
+              src={imageUrl(project?.image, 700)}
+              alt={`Screenshot of ${project.title}`}
+              loading="lazy"
             />
 
             <div className="space-y-5 md:space-y-10 px-0 md:px-10 max-w-6xl">
@@ -41,12 +42,13 @@ export default function Projects({ projects }: Props) {
                 {project?.title}
               </h4>
               <div className="flex items-center space-x-2 justify-center ">
-                {project?.technologies.map((technology) => (
+                {project?.technologies?.map((technology) => (
                   <img
                     key={technology._id}
                     className="h-10 w-10 rounded-full object-cover"
-                    src={imageUrl(technology?.image)}
-                    alt=""
+                    src={techIconUrl(technology, 40)}
+                    alt={technology.title}
+                    loading="lazy"
                   />
                 ))}
               </div>
