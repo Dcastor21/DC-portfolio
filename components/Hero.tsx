@@ -45,6 +45,15 @@ export default function Hero({ pageInfo }: Props) {
           <Link href="#skills" className="heroButton">Skills</Link>
           <Link href="#projects" className="heroButton">Projects</Link>
         </div>
+
+        {siteConfig.resumePath && (
+          <Link
+            href={siteConfig.resumePath}
+            className="mt-6 inline-block rounded-full bg-darkGreen px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-darkGreen/90"
+          >
+            View résumé
+          </Link>
+        )}
       </div>
     </div>
   );

@@ -72,7 +72,9 @@ export interface Project extends SanityBody {
     title: string;
     /** NEW — e.g. "Developer", shown next to the title on the resume. */
     role?: string;
-    linkToBuild: string;
+    linkToBuild?: string;
+    /** Public source repository. */
+    linkToRepo?: string;
     image: Image;
     summary: string;
     /** NEW — bullets for the resume's "Projects & Outside Experience" section. */
