@@ -2,15 +2,21 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import chromium from "@sparticuz/chromium";
 import puppeteer from "puppeteer-core";
 
-// Resolve the URL to screenshot. VERCEL_URL is set automatically on every
-// Vercel deployment (preview and production) and always points at this
-// same deployment, so it's more reliable inside a serverless function than
-// hard-coding resume.dcastore.dev (which depends on DNS/domain config that
-// has nothing to do with whether *this* deployment is healthy).
+export const config = { maxDuration: 60 };
+
+// Resolve the URL to capture. In production use the public domain: Vercel's
+// per-deployment VERCEL_URL can sit behind Deployment Protection, which would
+// turn the "resume" into a PDF of Vercel's login page.
 function resumeUrl(): string {
-  if (process.env.RESUME_BASE_URL) return `${process.env.RESUME_BASE_URL}/resume`;
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}/resume`;
-  return "http://localhost:3000/resume";
+  const { RESUME_BASE_URL, VERCEL_ENV, VERCEL_PROJECT_PRODUCTION_URL, VERCEL_URL, PORT } =
+    process.env;
+
+  if (RESUME_BASE_URL) return `${RESUME_BASE_URL}/resume`;
+  if (VERCEL_ENV === "production" && VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${VERCEL_PROJECT_PRODUCTION_URL}/resume`;
+  }
+  if (VERCEL_URL) return `https://${VERCEL_URL}/resume`;
+  return `http://localhost:${PORT ?? 3000}/resume`;
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -32,7 +38,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Puppeteer on its default 'print' media type means the .print:hidden
     // download buttons on /resume disappear automatically, with zero
     // print-specific logic duplicated here.
-    await page.goto(resumeUrl(), { waitUntil: "networkidle0" });
+    const response = await page.goto(resumeUrl(), { waitUntil: "networkidle0" });
+    // Fail loudly rather than hand out a PDF of an error or login page.
+    if (!response?.ok() || !(await page.$("[data-resume]"))) {
+      throw new Error(`No resume at ${page.url()} (status ${response?.status()})`);
+    }
 
     const pdf = await page.pdf({
       format: "Letter",
@@ -45,7 +55,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       "Content-Disposition",
       'attachment; filename="darnel-castor-resume.pdf"'
     );
-    res.status(200).send(pdf);
+    // Puppeteer returns a Uint8Array, which Next would serialize as JSON.
+    res.status(200).send(Buffer.from(pdf));
   } catch (err) {
     console.error("resume.pdf generation failed:", err);
     res.status(500).json({ error: "Failed to generate PDF" });

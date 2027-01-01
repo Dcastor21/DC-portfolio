@@ -14,6 +14,7 @@
   "dependencies": {
     "@heroicons/react": "^2.0.13",
     "@portabletext/react": "^2.0.0",
+    "@sanity/client": "^7.28.0",
     "@sanity/image-url": "^1.0.1",
     "@sparticuz/chromium": "^149.0.0",
     "@types/node": "18.11.9",
@@ -21,11 +22,11 @@
     "@types/react-dom": "18.0.8",
     "@vercel/analytics": "^1.1.1",
     "docx": "^9.7.1",
-    "eslint": "8.26.0",
-    "eslint-config-next": "13.0.2",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.5.31",
     "framer-motion": "^7.6.4",
-    "next": "13.0.2",
-    "next-sanity": "^5",
+    "groq": "^4.22.1",
+    "next": "^15.5.31",
     "puppeteer-core": "^25.7.0",
     "react": "18.2.0",
     "react-dom": "18.2.0",
@@ -42,6 +43,6 @@
   },
   "description": "A Next.js portfolio template with Tailwind, Framer Motion and optional Sanity CMS.",
   "engines": {
-    "node": ">=18"
+    "node": "22.x"
   }
 }

@@ -107,7 +107,7 @@ export default function Resume({
       </div>
 
       {/* The page itself — sized to letter, this is what Puppeteer captures */}
-      <main className="mx-auto min-h-[11in] w-[8.5in] max-w-full bg-white px-[0.65in] py-[0.55in] text-neutral-900 shadow-lg print:min-h-0 print:w-auto print:shadow-none">
+      <main data-resume className="mx-auto min-h-[11in] w-[8.5in] max-w-full bg-white px-[0.65in] py-[0.55in] text-neutral-900 shadow-lg print:min-h-0 print:w-auto print:shadow-none">
         {/* Header */}
         <header className="text-center">
           <h1 className="text-[20px] font-bold uppercase tracking-wide">
