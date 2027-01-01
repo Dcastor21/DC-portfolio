@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import React from "react";
 import { imageUrl } from "../lib/image";
+import { formatDateRange } from "../lib/resume-format";
 import { Experience } from "../typings";
 
 type Props = { experience: Experience };
@@ -59,10 +60,11 @@ export default function ExperienceCard({ experience }: Props) {
           />
         </div>
         <p className="uppercase py-2 md:py-5 text-gray-500 text-sm md:text-lg">
-          {new Date(experience?.dateStarted).toDateString()} -{" "}
-          {experience.isCurrentlyWorkingHere
-            ? "Present"
-            : new Date(experience?.dateEnded).toDateString()}
+          {formatDateRange(
+            experience.dateStarted,
+            experience.dateEnded,
+            experience.isCurrentlyWorkingHere
+          )}
         </p>
       </div>
       <ul className="px-0 md:px-10 list-disc  text-black dark:text-white space-y-2 pr-5 text-justify ml-0 text-sm md:text-lg pl-5 overflow-y-scroll scrollbar-thin scrollbar-track-gray-200 scrollbar-thumb-darkGreen/80">
