@@ -27,8 +27,8 @@ export const siteConfig = {
   /** Canonical URL. Used for metadata, sitemap, and OG tags. */
   url: "https://dcastor.dev",
 
-  /** Path inside /public. Leave empty to hide the resume button. */
-  resumePath: "/resume.pdf",
+  /** Resume page linked from the hero. Leave empty to hide the button. */
+  resumePath: "/resume",
 
   socials: {
     github: "https://github.com/Dcastor21",

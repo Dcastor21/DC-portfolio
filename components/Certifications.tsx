@@ -1,16 +1,10 @@
 import { motion, useReducedMotion } from "framer-motion";
 import React from "react";
 import { imageUrl } from "../lib/image";
+import { formatMonthYear } from "../lib/resume-format";
 import { Certification } from "../typings";
 
 type Props = { certifications: Certification[] };
-
-function formatMonthYear(iso?: string): string {
-  if (!iso) return "";
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
-}
 
 function isExpired(cert: Certification): boolean {
   if (!cert.dateExpires) return false;

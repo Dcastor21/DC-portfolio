@@ -79,5 +79,11 @@ export default {
       title: 'LinkToBuild',
       type: 'url',
     },
+    {
+      name: 'linkToRepo',
+      title: 'Link to source code',
+      description: 'Optional. Shown as "View code" on the portfolio project card.',
+      type: 'url',
+    },
   ],
 }

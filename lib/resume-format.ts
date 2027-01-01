@@ -10,12 +10,25 @@ export const SKILL_CATEGORY_ORDER = [
   "Backend",
 ] as const;
 
-/** "2025-11-01" -> "Nov 2025" */
+/** Where skills without a category in Sanity go, so none silently vanish. */
+const UNCATEGORIZED = "Other";
+
+/**
+ * "2025-11-01" -> "Nov 2025"
+ *
+ * Date-only strings parse as UTC midnight, so they must be formatted in UTC
+ * too. In local time, US visitors see the previous day (and the server and
+ * browser disagree, which breaks React hydration).
+ */
 export function formatMonthYear(dateString?: string | null): string {
   if (!dateString) return "";
   const d = new Date(dateString);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 /** Builds "Mar 2025 - Present" / "Sep 2024 - Feb 2025" style ranges. */
@@ -40,20 +53,23 @@ export type SkillGroup = { category: string; items: string[] };
 
 /**
  * Groups skill documents by their resume `category`, in the fixed order
- * above. Skills with no category (or an unrecognized one) are dropped from
- * the resume view — they still render fine on the portfolio progress bars.
+ * above. Skills with no category (or an unrecognized one) are listed last
+ * under "Other".
  */
 export function groupSkillsByCategory(skills: Skill[]): SkillGroup[] {
   const byCategory = new Map<string, string[]>();
 
   for (const skill of skills) {
-    if (!skill.category || !skill.title) continue;
-    const list = byCategory.get(skill.category) ?? [];
+    if (!skill.title) continue;
+    const category =
+      SKILL_CATEGORY_ORDER.find((known) => known === skill.category) ?? UNCATEGORIZED;
+    const list = byCategory.get(category) ?? [];
     list.push(skill.title);
-    byCategory.set(skill.category, list);
+    byCategory.set(category, list);
   }
 
-  return SKILL_CATEGORY_ORDER.filter((category) => byCategory.has(category)).map(
-    (category) => ({ category, items: byCategory.get(category)! })
-  );
+  return [...SKILL_CATEGORY_ORDER, UNCATEGORIZED].flatMap((category) => {
+    const items = byCategory.get(category);
+    return items ? [{ category, items }] : [];
+  });
 }

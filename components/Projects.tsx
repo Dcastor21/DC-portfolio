@@ -54,6 +54,33 @@ export default function Projects({ projects }: Props) {
               <p className="text-sm md:text-md lg:text-lg text-justify ">
                 {project?.summary}
               </p>
+
+              {(project.linkToBuild || project.linkToRepo) && (
+                <div className="flex justify-center gap-3">
+                  {project.linkToBuild && (
+                    <a
+                      href={project.linkToBuild}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Live demo of ${project.title}`}
+                      className="rounded-full border border-darkGreen bg-darkGreen px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-darkGreen/90"
+                    >
+                      Live demo
+                    </a>
+                  )}
+                  {project.linkToRepo && (
+                    <a
+                      href={project.linkToRepo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Source code for ${project.title}`}
+                      className="rounded-full border border-darkGreen bg-white px-5 py-2 text-sm font-medium text-darkGreen transition-colors hover:bg-lightBackground"
+                    >
+                      View code
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         ))}
