@@ -44,6 +44,11 @@ const Home = ({
         <meta property="og:description" content={siteConfig.meta.description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={siteConfig.url} />
+        <meta property="og:image" content={`${siteConfig.url}${siteConfig.meta.ogImage}`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href={siteConfig.url} />
       </Head>
 
       {/* Analytics only loads if NEXT_PUBLIC_GA_MEASUREMENT_ID is set. */}

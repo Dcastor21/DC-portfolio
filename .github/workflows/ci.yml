@@ -4,10 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Weekly run catches breakage from upstream dependency drift — the
-  # thing most likely to make a template look abandoned.
-  schedule:
-    - cron: "0 6 * * 1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -30,9 +26,11 @@ jobs:
         run: npm run lint
 
       - name: Typecheck
-        run: npx tsc --noEmit
+        run: npm run typecheck
 
-      # No secrets here on purpose: the build must succeed with zero
-      # configuration, which is the guarantee this template makes.
-      - name: Build (mock mode)
+      - name: Test
+        run: npm test
+
+      # Reads the public Sanity dataset, so no secrets are needed.
+      - name: Build
         run: npm run build

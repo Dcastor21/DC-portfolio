@@ -1,29 +1,24 @@
 {
-  "name": "nextjs-portfolio-template",
+  "name": "dc-portfolio",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run icons && next dev",
+    "build": "npm run icons && next build",
     "start": "next start",
     "lint": "next lint",
-    "setup": "node scripts/setup.mjs",
     "typecheck": "tsc --noEmit",
-    "studio": "cd sanity && npx sanity dev"
+    "studio": "cd sanity && npx sanity dev",
+    "icons": "node scripts/split-devicons.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@heroicons/react": "^2.0.13",
-    "@portabletext/react": "^2.0.0",
     "@sanity/client": "^7.28.0",
     "@sanity/image-url": "^1.0.1",
     "@sparticuz/chromium": "^149.0.0",
-    "@types/node": "18.11.9",
-    "@types/react": "18.0.25",
-    "@types/react-dom": "18.0.8",
     "@vercel/analytics": "^1.1.1",
     "docx": "^9.7.1",
-    "eslint": "^8.57.1",
-    "eslint-config-next": "^15.5.31",
     "framer-motion": "^7.6.4",
     "groq": "^4.22.1",
     "next": "^15.5.31",
@@ -35,13 +30,19 @@
     "react-social-icons": "^5.15.0"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "18.0.25",
+    "@types/react-dom": "18.0.8",
     "autoprefixer": "^10.4.13",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.5.31",
     "postcss": "^8.4.18",
     "tailwind-scrollbar": "^2.0.1",
     "tailwindcss": "^3.2.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
   },
-  "description": "A Next.js portfolio template with Tailwind, Framer Motion and optional Sanity CMS.",
+  "description": "Portfolio and resume site for Darnel Castor.",
   "engines": {
     "node": "22.x"
   }

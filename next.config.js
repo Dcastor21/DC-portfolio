@@ -7,14 +7,6 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/api/resume.pdf": ["./node_modules/@sparticuz/chromium/bin/**"],
   },
-  images: {
-    // Hosts allowed to serve images. Add your badge issuer here.
-    remotePatterns: [
-      { protocol: "https", hostname: "cdn.sanity.io" },
-      { protocol: "https", hostname: "images.credly.com" },
-      { protocol: "https", hostname: "placehold.co" },
-    ],
-  },
 };
 
 module.exports = nextConfig;

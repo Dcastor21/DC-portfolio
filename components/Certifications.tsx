@@ -22,7 +22,7 @@ function BadgeCard({
   reduceMotion: boolean | null;
 }) {
   const expired = isExpired(cert);
-  const src = imageUrl(cert.badgeImage ?? cert.badgeImageUrl);
+  const src = imageUrl(cert.badgeImage ?? cert.badgeImageUrl, 110);
 
   return (
     <motion.a
@@ -46,7 +46,6 @@ function BadgeCard({
     >
       <div className="relative">
         {/* Decorative: the accessible name lives on the anchor. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
           alt=""
