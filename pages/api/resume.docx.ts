@@ -17,6 +17,7 @@ import {
   formatExpiry,
   formatMonthYear,
   groupSkillsByCategory,
+  resumeProjects,
 } from "../../lib/resume-format";
 
 const BODY_SIZE = 19; // 9.5pt (docx sizes are in half-points)
@@ -68,9 +69,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const { pageInfo, experiences, skills, projects, socials, certifications, education } =
+    const { pageInfo, experiences, skills, projects: allProjects, socials, certifications, education } =
       await getPortfolioContent();
 
+    const projects = resumeProjects(allProjects);
     const skillGroups = groupSkillsByCategory(skills);
 
     // Contact line — email + socials only, matching the web page (no
@@ -153,7 +155,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       });
     }
 
-    if (projects?.length) {
+    if (projects.length) {
       children.push(sectionHeading("Projects / Portfolio"));
       projects.forEach((project, i) => {
         const left = [project.title, project.role].filter(Boolean).join(", ");

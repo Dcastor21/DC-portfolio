@@ -28,7 +28,7 @@ const queries = {
     technologies[]->
   }`,
   skills: groq`*[_type == "skill"]`,
-  projects: groq`*[_type == "project"] | order(order asc, dateStarted desc) {
+  projects: groq`*[_type == "project"] | order(coalesce(order, 0) asc, dateStarted desc) {
     ...,
     technologies[]->
   }`,

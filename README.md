@@ -43,6 +43,10 @@ It reads my public Sanity dataset, so no keys are needed. Optional settings are 
 | `npm run build` | Production build |
 | `cd sanity && npm ci && npm run dev` | The content editor |
 
+## Adding a project
+
+Projects are edited in Sanity. Set **Status** to "In progress" to show one on the portfolio with a tag while keeping it off the résumé. `npm run seed:projects` in `sanity/` creates drafts for projects 2 to 4. Run it once: after a draft is published, running it again creates a new placeholder draft on top. Drafts aren't public, and Sanity won't publish them until the TODO text is replaced.
+
 ## Layout
 
 ```

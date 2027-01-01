@@ -70,12 +70,14 @@ export interface Experience extends SanityBody {
 export interface Project extends SanityBody {
     _type: 'project';
     title: string;
+    /** Missing on projects created before this field existed; treat as complete. */
+    status?: 'complete' | 'in-progress';
     /** NEW — e.g. "Developer", shown next to the title on the resume. */
     role?: string;
     linkToBuild?: string;
     /** Public source repository. */
     linkToRepo?: string;
-    image: Image;
+    image?: Image;
     summary: string;
     /** NEW — bullets for the resume's "Projects & Outside Experience" section. */
     points?: string[];

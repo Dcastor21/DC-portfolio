@@ -9,6 +9,7 @@ import {
   formatExpiry,
   formatMonthYear,
   groupSkillsByCategory,
+  resumeProjects,
 } from "../../lib/resume-format";
 
 type Props = PortfolioContent;
@@ -66,11 +67,12 @@ export default function Resume({
   pageInfo,
   experiences,
   skills,
-  projects,
+  projects: allProjects,
   socials,
   certifications,
   education,
 }: Props) {
+  const projects = resumeProjects(allProjects);
   const skillGroups = groupSkillsByCategory(skills);
 
   // Contact line intentionally omits phone/address to match the reference —
@@ -176,7 +178,7 @@ export default function Resume({
         )}
 
         {/* Projects / Portfolio */}
-        {projects?.length > 0 && (
+        {projects.length > 0 && (
           <section>
             <SectionHeading>Projects / Portfolio</SectionHeading>
             <div className="space-y-2">

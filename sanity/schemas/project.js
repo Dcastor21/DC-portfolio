@@ -1,3 +1,9 @@
+// Blocks publishing while any placeholder text from seed/projects.json remains.
+const noPlaceholder = (value) =>
+  [value].flat().some((text) => typeof text === 'string' && /^\s*TODO\b/i.test(text))
+    ? 'Replace the TODO placeholder text before publishing'
+    : true
+
 export default {
   name: 'project',
   title: 'Project',
@@ -8,6 +14,22 @@ export default {
       title: 'Title',
       description: 'Title of the project',
       type: 'string',
+      validation: (Rule) => Rule.required().custom(noPlaceholder),
+    },
+    {
+      name: 'status',
+      title: 'Status',
+      description:
+        'In-progress projects get a tag on the portfolio and stay off the resume until marked complete.',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'Complete', value: 'complete'},
+          {title: 'In progress', value: 'in-progress'},
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'complete',
     },
     {
       // NEW — e.g. "Developer". Shown next to the title on the resume.
@@ -30,6 +52,7 @@ export default {
       title: 'Summary',
       description: 'Single-paragraph summary for the portfolio card.',
       type: 'text',
+      validation: (Rule) => Rule.custom(noPlaceholder),
     },
     {
       // NEW — the resume shows bullets, not a paragraph.
@@ -38,6 +61,7 @@ export default {
       description: 'Bullet points for the resume "Projects & Outside Experience" section.',
       type: 'array',
       of: [{type: 'string'}],
+      validation: (Rule) => Rule.custom(noPlaceholder),
     },
     {
       // NEW
@@ -64,7 +88,7 @@ export default {
       // NEW — dates alone don't reliably reproduce the resume's intended order.
       name: 'order',
       title: 'Display order',
-      description: 'Lower numbers show first on the resume.',
+      description: 'Lower numbers show first on the portfolio and resume.',
       type: 'number',
       initialValue: 0,
     },
@@ -86,4 +110,15 @@ export default {
       type: 'url',
     },
   ],
+  orderings: [
+    {title: 'Display order', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]},
+  ],
+  preview: {
+    select: {title: 'title', status: 'status', media: 'image'},
+    prepare: ({title, status, media}) => ({
+      title,
+      subtitle: status === 'in-progress' ? 'In progress' : 'Complete',
+      media,
+    }),
+  },
 }

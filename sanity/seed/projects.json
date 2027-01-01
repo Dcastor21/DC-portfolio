@@ -1,0 +1,44 @@
+[
+  {
+    "_id": "drafts.project-2",
+    "_type": "project",
+    "title": "TODO: Project 2 name",
+    "role": "Developer",
+    "status": "in-progress",
+    "order": 2,
+    "summary": "TODO: In two or three sentences, say who has the problem, what this does about it, and what you built.",
+    "points": [
+      "TODO: The hardest technical problem and how you solved it.",
+      "TODO: One tradeoff you made, and why.",
+      "TODO: A result you can back up, such as an eval score, latency or cost."
+    ]
+  },
+  {
+    "_id": "drafts.project-3",
+    "_type": "project",
+    "title": "TODO: Project 3 name",
+    "role": "Developer",
+    "status": "in-progress",
+    "order": 3,
+    "summary": "TODO: In two or three sentences, say who has the problem, what this does about it, and what you built.",
+    "points": [
+      "TODO: The hardest technical problem and how you solved it.",
+      "TODO: One tradeoff you made, and why.",
+      "TODO: A result you can back up, such as an eval score, latency or cost."
+    ]
+  },
+  {
+    "_id": "drafts.project-4",
+    "_type": "project",
+    "title": "TODO: Project 4 name",
+    "role": "Developer",
+    "status": "in-progress",
+    "order": 4,
+    "summary": "TODO: In two or three sentences, say who has the problem, what this does about it, and what you built.",
+    "points": [
+      "TODO: The hardest technical problem and how you solved it.",
+      "TODO: One tradeoff you made, and why.",
+      "TODO: A result you can back up, such as an eval score, latency or cost."
+    ]
+  }
+]
