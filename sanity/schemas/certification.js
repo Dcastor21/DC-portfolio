@@ -21,18 +21,17 @@ export default {
       name: 'badgeImage',
       title: 'Badge image',
       type: 'image',
-      description: 'Only shown here in the editor. The site links to the credential by name.',
+      description: 'Shown on the homepage. Without one, the issuer name is shown instead.',
       options: {
         hotspot: false,
       },
     },
     {
       name: 'badgeImageUrl',
-      hidden: true, // Badge images aren't part of the current design.
       title: 'Badge image URL',
       type: 'url',
       description:
-        'Alternative to uploading: paste the issuer-hosted image URL (e.g. https://images.credly.com/size/340x340/images/<id>/image.png). Remember to allow the host in next.config.js.',
+        'Alternative to uploading: paste the issuer-hosted image URL (e.g. https://images.credly.com/size/340x340/images/<id>/image.png).',
     },
     {
       name: 'verifyUrl',

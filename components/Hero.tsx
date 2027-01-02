@@ -56,13 +56,13 @@ export default function Hero({ text }: { text: HomepageText }) {
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href="#projects"
-              className="rounded border-[1.5px] border-amber bg-amber px-[26px] py-3.5 font-semibold text-night-panel hover:bg-sunrise"
+              className="button button-solid min-h-[56px]"
             >
               See the projects
             </a>
             <Link
               href={siteConfig.resumePath}
-              className="rounded border-[1.5px] border-amber bg-night-panel px-[26px] py-3.5 font-semibold text-amber hover:bg-night-raised"
+              className="button button-outline min-h-[56px]"
             >
               Open résumé
             </Link>

@@ -16,6 +16,12 @@ module.exports = {
         amber: "#FFC857",
         sunrise: "#FFD27A", // top of the footer sky
       },
+      keyframes: {
+        marquee: { to: { transform: "translateX(-50%)" } },
+      },
+      animation: {
+        marquee: "marquee 60s linear infinite",
+      },
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],

@@ -1,11 +1,13 @@
 import type { GetStaticProps } from "next";
 
+import Certifications from "../components/Certifications";
 import ContactFooter from "../components/ContactFooter";
+import EducationTraining from "../components/EducationTraining";
 import GoogleAnalytics from "../components/GoogleAnalytics";
 import Hero from "../components/Hero";
 import Projects from "../components/Projects";
 import SiteLayout from "../components/SiteLayout";
-import Training from "../components/Training";
+import Tools from "../components/Tools";
 import WorkExperience from "../components/WorkExperience";
 
 import { siteConfig } from "../config/site";
@@ -31,7 +33,9 @@ export default function Home({
         <Hero text={text} />
         <Projects projects={projects} />
         <WorkExperience experiences={experiences} photo={pageInfo?.profilePic} />
-        <Training skills={skills} certifications={certifications} education={education} />
+        <Tools skills={skills} />
+        <Certifications certifications={certifications} />
+        <EducationTraining education={education} />
       </main>
       <ContactFooter closingLine={text.closingLine} socials={socials} />
     </SiteLayout>

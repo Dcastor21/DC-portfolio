@@ -49,7 +49,7 @@ function LeadProject({ project }: { project: Project }) {
         </div>
       )}
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-1">
+      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
         <ProjectLinks project={project} />
         {tools && <span className="text-muted">{tools}</span>}
       </div>
@@ -91,7 +91,7 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
           {project.headline || project.title.trim()}
         </h3>
         <Summary project={project} className="mt-2.5 max-w-[58ch]" />
-        <div className="mt-1.5 flex flex-wrap gap-x-7">
+        <div className="mt-5">
           <ProjectLinks project={project} />
         </div>
       </div>

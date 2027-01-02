@@ -2,6 +2,7 @@ import type { GetStaticPaths, GetStaticProps } from "next";
 
 import ContactFooter from "../../components/ContactFooter";
 import GoogleAnalytics from "../../components/GoogleAnalytics";
+import ProjectLinks from "../../components/ProjectLinks";
 import ProjectProof, { hasProof } from "../../components/ProjectProof";
 import ProjectResults from "../../components/ProjectResults";
 import SceneImage from "../../components/SceneImage";
@@ -91,17 +92,8 @@ export default function CaseStudy({ project, scene, closingLine, socials }: Prop
             ))}
           </div>
           <Facts project={project} />
-          <div className="mt-6 flex flex-wrap gap-x-8">
-            {project.linkToBuild && (
-              <a href={project.linkToBuild} className="text-link">
-                Try it live
-              </a>
-            )}
-            {project.linkToRepo && (
-              <a href={project.linkToRepo} className="text-link">
-                View the code
-              </a>
-            )}
+          <div className="mt-8">
+            <ProjectLinks project={project} showCaseStudy={false} />
           </div>
         </div>
 

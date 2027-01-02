@@ -11,9 +11,8 @@ export default {
     },
     {
       name: 'devicon',
-      hidden: true, // Icons and progress bars aren't part of the current design.
-      title: 'Devicon slug',
-      description: 'Optional devicons.io slug used for the portfolio icon, e.g. react or nextjs.',
+      title: 'Logo name',
+      description: 'A name from devicons.io, e.g. react or postgresql. Used before the uploaded logo.',
       type: 'string',
     },
     {
@@ -34,7 +33,7 @@ export default {
     },
     {
       name: 'progress',
-      hidden: true, // Icons and progress bars aren't part of the current design.
+      hidden: true, // Progress bars aren't part of the current design.
       title: 'Progress',
       type: 'number',
       description: 'Progress of skill from 0 to 100%. Used only by the portfolio progress bars.',
@@ -42,9 +41,8 @@ export default {
     },
     {
       name: 'image',
-      hidden: true, // Icons and progress bars aren't part of the current design.
-      title: 'Image',
-      description: 'Used only by the portfolio progress bars.',
+      title: 'Logo',
+      description: 'Shown in the moving row on the homepage. A transparent SVG or PNG works best.',
       type: 'image',
       options: {
         hotspot: true,

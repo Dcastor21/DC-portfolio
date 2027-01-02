@@ -202,8 +202,14 @@ export default {
       name: 'linkToRepo',
       group: 'homepage',
       title: 'Link to source code',
-      description: 'Optional. Shown as "View the code".',
+      description: 'Adds the "View the code" button. Only link a public repo.',
       type: 'url',
+      validation: (Rule) =>
+        Rule.custom((url, {document}) =>
+          url || document?.status === 'in-progress'
+            ? true
+            : 'Without this, the project has no "View the code" button'
+        ).warning(),
     },
     {
       name: 'slug',

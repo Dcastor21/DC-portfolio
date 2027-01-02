@@ -1,6 +1,6 @@
 export default {
   name: 'education',
-  title: 'Education',
+  title: 'Education and training',
   type: 'document',
   fields: [
     {
@@ -12,7 +12,8 @@ export default {
     {
       name: 'degree',
       title: 'Degree',
-      description: "e.g. 'Bachelor's, Computer Science', 'AI Business Solutions Engineer'",
+      description:
+        "The degree or program, e.g. 'Bachelor's, Computer Science'. Training programs belong here too.",
       type: 'string',
     },
     {
@@ -24,13 +25,13 @@ export default {
     {
       name: 'dateStarted',
       title: 'Date started',
-      description: 'Optional — not currently shown on the resume, kept for future use.',
+      description: 'Optional. Shown on the homepage, not the resume.',
       type: 'date',
     },
     {
       name: 'dateEnded',
       title: 'Date ended',
-      description: 'Optional — not currently shown on the resume, kept for future use.',
+      description: 'Optional. Shown on the homepage, not the resume.',
       type: 'date',
     },
     {

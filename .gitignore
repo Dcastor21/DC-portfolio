@@ -15,6 +15,9 @@
 # production
 /build
 
+# Generated from assets/devicons-sprite.svg
+/public/devicons/
+
 # sanity
 sanity/node_modules
 

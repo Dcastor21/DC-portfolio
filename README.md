@@ -20,6 +20,7 @@ flowchart LR
 - **The Word file is built separately** with `docx`, so it stays an editable document instead of a converted PDF. It shares its date and skill formatting with the web page through `lib/resume-format.ts`.
 - **`resume.dcastor.dev` is the same app.** `middleware.ts` rewrites that host's home page to `/resume`.
 - **Visitors don't download the CMS client.** `config/sanity.ts` holds the project details on their own, so pages can build image URLs without it. That cut the homepage's JavaScript from 132 KB to 97 KB.
+- **Logos are split at build time.** `scripts/split-devicons.mjs` turns one 3.5 MB sprite into a file per logo, so any name can be picked in Sanity but visitors only download the ones shown.
 - **The headline animation is plain data.** `lib/typing.ts` lists every frame, so it can be tested without a browser. It plays once, can be paused, stays still for visitors who prefer reduced motion, and reserves its space so nothing below it moves.
 
 ## Stack
@@ -55,6 +56,7 @@ The lowest **Display order** leads the homepage. Each project shows its stronges
 | A case study page and its link | A slug and at least one section |
 | The answer replay | A question and at least two finished steps |
 | Measured results | At least one result |
+| The "View the code" button | A link to source code |
 
 Set **Status** to "In progress" to tag a project and keep it off the résumé. `npm run seed:projects` in `sanity/` creates drafts for projects 2 to 4. Run it once: after a draft is published, running it again creates a new placeholder draft on top. Drafts aren't public, and Sanity won't publish them until the TODO text is replaced.
 
@@ -72,4 +74,4 @@ sanity/       CMS schemas and studio
 
 ## Credits
 
-Adapted from a portfolio by [Mitchell Sparrow](https://github.com/MitchellSparrow), which was inspired by a Sonny Sangha tutorial. Fonts are Bricolage Grotesque and Instrument Sans.
+Adapted from a portfolio by [Mitchell Sparrow](https://github.com/MitchellSparrow), which was inspired by a Sonny Sangha tutorial. Logos are from [devicons.io](https://devicons.io). Fonts are Bricolage Grotesque and Instrument Sans.

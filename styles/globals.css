@@ -16,6 +16,18 @@
     @apply display text-[clamp(32px,3.4vw,48px)] leading-[1.05] tracking-[-0.02em];
   }
 
+  .button {
+    @apply inline-flex min-h-[48px] items-center gap-2.5 rounded border-[1.5px] border-amber px-[22px] py-2.5 font-semibold;
+  }
+
+  .button-solid {
+    @apply bg-amber text-night-panel hover:bg-sunrise;
+  }
+
+  .button-outline {
+    @apply bg-night-panel text-amber hover:bg-night-raised;
+  }
+
   .text-link {
     @apply inline-block py-2.5 font-semibold text-amber underline underline-offset-[5px] hover:decoration-2;
   }

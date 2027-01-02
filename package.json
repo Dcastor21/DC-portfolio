@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run icons && next dev",
+    "build": "npm run icons && next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "studio": "cd sanity && npx sanity dev",
-    "test": "vitest run"
+    "test": "vitest run",
+    "icons": "node scripts/split-devicons.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.3",

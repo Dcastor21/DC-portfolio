@@ -54,6 +54,15 @@ export function resumeProjects(projects: Project[]): Project[] {
   return projects.filter((project) => project.status !== "in-progress");
 }
 
+/** Skills in category order, keeping each category's own order. */
+export function sortSkillsByCategory(skills: Skill[]): Skill[] {
+  const rank = ({ category }: Skill) => {
+    const index = SKILL_CATEGORY_ORDER.findIndex((known) => known === category);
+    return index === -1 ? SKILL_CATEGORY_ORDER.length : index;
+  };
+  return [...skills].sort((a, b) => rank(a) - rank(b));
+}
+
 export type SkillGroup = { category: string; items: string[] };
 
 /**

@@ -2,27 +2,39 @@ import Link from "next/link";
 import { caseStudyPath } from "../lib/projects";
 import type { Project } from "../typings";
 
-export default function ProjectLinks({ project }: { project: Project }) {
+const GITHUB_MARK =
+  "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z";
+
+type Props = { project: Project; showCaseStudy?: boolean };
+
+/** Live app, source code and case study, each shown only if it exists. */
+export default function ProjectLinks({ project, showCaseStudy = true }: Props) {
   const title = project.title.trim();
-  const caseStudy = caseStudyPath(project);
+  const caseStudy = showCaseStudy ? caseStudyPath(project) : null;
+  if (!caseStudy && !project.linkToBuild && !project.linkToRepo) return null;
 
   return (
-    <>
-      {caseStudy && (
-        <Link href={caseStudy} aria-label={`Read the case study: ${title}`} className="text-link">
-          Read the case study
-        </Link>
-      )}
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
       {project.linkToBuild && (
-        <a href={project.linkToBuild} aria-label={`Try it live: ${title}`} className="text-link">
+        <a href={project.linkToBuild} aria-label={`Try it live: ${title}`} className="button button-solid">
           Try it live
         </a>
       )}
       {project.linkToRepo && (
-        <a href={project.linkToRepo} aria-label={`View the code: ${title}`} className="text-link">
+        <a href={project.linkToRepo} aria-label={`View the code: ${title}`} className="button button-outline">
+          {project.linkToRepo.includes("github.com") && (
+            <svg aria-hidden width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+              <path d={GITHUB_MARK} />
+            </svg>
+          )}
           View the code
         </a>
       )}
-    </>
+      {caseStudy && (
+        <Link href={caseStudy} aria-label={`Read the case study: ${title}`} className="text-link mx-2">
+          Read the case study
+        </Link>
+      )}
+    </div>
   );
 }

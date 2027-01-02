@@ -1,6 +1,6 @@
 import createImageUrlBuilder from "@sanity/image-url";
 import { sanityConfig } from "../config/sanity";
-import type { Image } from "../typings";
+import type { Certification, Image, Skill } from "../typings";
 
 const builder = createImageUrlBuilder(sanityConfig);
 const FALLBACK = "/placeholder.svg";
@@ -20,6 +20,18 @@ export function imageUrl(source: unknown, displayWidth: number): string {
   } catch {
     return FALLBACK;
   }
+}
+
+/** Logo for a tool: its devicon if one is set in Sanity, else its image. */
+export function techIconUrl(skill: Skill, displayWidth: number): string | null {
+  if (skill.devicon) return `/devicons/${skill.devicon}.svg`;
+  return skill.image ? imageUrl(skill.image, displayWidth) : null;
+}
+
+/** A certification's uploaded badge, else its issuer-hosted one. */
+export function badgeUrl(cert: Certification, displayWidth: number): string | null {
+  const badge = cert.badgeImage ?? cert.badgeImageUrl;
+  return badge ? imageUrl(badge, displayWidth) : null;
 }
 
 /** Pixel size from a Sanity image reference, so the browser can reserve space. */
