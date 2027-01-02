@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { Skill } from "../../typings";
-import { formatDateRange, formatExpiry, formatMonthYear, groupSkillsByCategory } from "../resume-format";
+import type { Project, Skill } from "../../typings";
+import {
+  formatDateRange,
+  formatExpiry,
+  formatMonthYear,
+  groupSkillsByCategory,
+  resumeProjects,
+} from "../resume-format";
 
 const skill = (title: string, category?: string) => ({ title, category }) as Skill;
 
@@ -53,5 +59,16 @@ describe("groupSkillsByCategory", () => {
       { category: "Languages", items: ["Python"] },
       { category: "Other", items: ["Go", "Figma"] },
     ]);
+  });
+});
+
+describe("resumeProjects", () => {
+  it("leaves out in-progress projects and keeps ones with no status", () => {
+    const projects = [
+      { title: "Older project" },
+      { title: "Shipped", status: "complete" },
+      { title: "Building", status: "in-progress" },
+    ] as Project[];
+    expect(resumeProjects(projects).map((p) => p.title)).toEqual(["Older project", "Shipped"]);
   });
 });

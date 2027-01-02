@@ -23,16 +23,18 @@ export default function Projects({ projects }: Props) {
             key={project._id}
             className="w-screen flex-shrink-0 snap-center flex flex-col space-y-5 items-center justify-center p-10 md:p-44 h-screen"
           >
-            <motion.img
-              initial={{ y: -100, opacity: 0 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2 }}
-              viewport={{ once: true }}
-              className=" h-28 xl:h-80 md:h-72 object-contain"
-              src={imageUrl(project?.image, 700)}
-              alt={`Screenshot of ${project.title}`}
-              loading="lazy"
-            />
+            {project.image && (
+              <motion.img
+                initial={{ y: -100, opacity: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.2 }}
+                viewport={{ once: true }}
+                className=" h-28 xl:h-80 md:h-72 object-contain"
+                src={imageUrl(project?.image, 700)}
+                alt={`Screenshot of ${project.title}`}
+                loading="lazy"
+              />
+            )}
 
             <div className="space-y-5 md:space-y-10 px-0 md:px-10 max-w-6xl">
               <h4 className="text-lg md:text-2xl lg:text-4xl font-semibold text-center">
@@ -41,6 +43,11 @@ export default function Projects({ projects }: Props) {
                 </span>{" "}
                 {project?.title}
               </h4>
+              {project.status === "in-progress" && (
+                <p className="mx-auto w-fit rounded-full bg-white px-3 py-1 text-sm font-medium text-darkGreen">
+                  In progress
+                </p>
+              )}
               <div className="flex items-center space-x-2 justify-center ">
                 {project?.technologies?.map((technology) => (
                   <img

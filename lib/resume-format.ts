@@ -1,4 +1,4 @@
-import type { Skill } from "../typings";
+import type { Project, Skill } from "../typings";
 
 /** Fixed category order matching the reference resume's Skills section. */
 export const SKILL_CATEGORY_ORDER = [
@@ -47,6 +47,11 @@ export function formatDateRange(
 /** "2028-11-01" -> "Nov 2028", or "N/A" if the credential doesn't expire. */
 export function formatExpiry(dateString?: string | null): string {
   return formatMonthYear(dateString) || "N/A";
+}
+
+/** Unfinished projects appear on the portfolio, but not on the resume. */
+export function resumeProjects(projects: Project[]): Project[] {
+  return projects.filter((project) => project.status !== "in-progress");
 }
 
 export type SkillGroup = { category: string; items: string[] };
