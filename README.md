@@ -19,11 +19,12 @@ flowchart LR
 - **The PDF is the web page.** `/api/resume.pdf` opens `/resume` in headless Chromium and prints it, so there is only one layout to maintain. The cost is a large serverless function and a slower first download.
 - **The Word file is built separately** with `docx`, so it stays an editable document instead of a converted PDF. It shares its date and skill formatting with the web page through `lib/resume-format.ts`.
 - **`resume.dcastor.dev` is the same app.** `middleware.ts` rewrites that host's home page to `/resume`.
-- **Icons are split at build time.** `scripts/split-devicons.mjs` turns a 3.5 MB icon sprite into single files, so visitors only download the icons they see.
+- **Visitors don't download the CMS client.** `config/sanity.ts` holds the project details on their own, so pages can build image URLs without it. That cut the homepage's JavaScript from 132 KB to 97 KB.
+- **The headline animation is plain data.** `lib/typing.ts` lists every frame, so it can be tested without a browser. It plays once, can be paused, stays still for visitors who prefer reduced motion, and reserves its space so nothing below it moves.
 
 ## Stack
 
-Next.js 15 (Pages Router), React 18, TypeScript, Tailwind CSS, Framer Motion, Sanity, Puppeteer, Vitest. Hosted on Vercel.
+Next.js 15 (Pages Router), React 18, TypeScript, Tailwind CSS, Sanity, Puppeteer, Vitest. Hosted on Vercel.
 
 ## Run it locally
 
@@ -43,20 +44,32 @@ It reads my public Sanity dataset, so no keys are needed. Optional settings are 
 | `npm run build` | Production build |
 | `cd sanity && npm ci && npm run dev` | The content editor |
 
-## Adding a project
+## Editing content
 
-Projects are edited in Sanity. Set **Status** to "In progress" to show one on the portfolio with a tag while keeping it off the résumé. `npm run seed:projects` in `sanity/` creates drafts for projects 2 to 4. Run it once: after a draft is published, running it again creates a new placeholder draft on top. Drafts aren't public, and Sanity won't publish them until the TODO text is replaced.
+Everything about me and my work is edited in Sanity. Homepage wording left empty there falls back to `config/site.ts`.
+
+The lowest **Display order** leads the homepage. Each project shows its strongest evidence: a recorded answer replay (lead project and case study only), then a video, then an image. Sections appear only once they have content:
+
+| To show | Fill in |
+| --- | --- |
+| A case study page and its link | A slug and at least one section |
+| The answer replay | A question and at least two finished steps |
+| Measured results | At least one result |
+
+Set **Status** to "In progress" to tag a project and keep it off the résumé. `npm run seed:projects` in `sanity/` creates drafts for projects 2 to 4. Run it once: after a draft is published, running it again creates a new placeholder draft on top. Drafts aren't public, and Sanity won't publish them until the TODO text is replaced.
+
+After changing anything in `sanity/schemas/`, run `npx sanity deploy` in `sanity/` to update the editor.
 
 ## Layout
 
 ```
-pages/        Routes, including the resume page and its download APIs
-components/   Portfolio sections
-lib/          Content queries, formatting, images, contact form (and tests)
-config/       Name, contact details, metadata, section toggles
+pages/        Homepage, case studies, resume page and its download APIs
+components/   Page sections
+lib/          Content queries, formatting, images, headline animation (and tests)
+config/       Name, contact details, metadata, default wording
 sanity/       CMS schemas and studio
 ```
 
 ## Credits
 
-Adapted from a portfolio by [Mitchell Sparrow](https://github.com/MitchellSparrow), which was inspired by a Sonny Sangha tutorial. Icons are from [devicons.io](https://devicons.io).
+Adapted from a portfolio by [Mitchell Sparrow](https://github.com/MitchellSparrow), which was inspired by a Sonny Sangha tutorial. Fonts are Bricolage Grotesque and Instrument Sans.

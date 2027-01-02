@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Skill } from "../../typings";
-import { imageUrl, techIconUrl } from "../image";
+import type { Image } from "../../typings";
+import { imageSize, imageUrl } from "../image";
 
 const photo = { _type: "image", asset: { _type: "reference", _ref: "image-abc123-4284x5712-jpg" } };
 
@@ -17,9 +17,9 @@ describe("imageUrl", () => {
   });
 });
 
-describe("techIconUrl", () => {
-  it("prefers the devicon over the uploaded image", () => {
-    expect(techIconUrl({ devicon: "python", image: photo } as Skill, 40)).toBe("/devicons/python.svg");
-    expect(techIconUrl({ image: photo } as Skill, 40)).toContain("cdn.sanity.io");
+describe("imageSize", () => {
+  it("reads the original size from the reference", () => {
+    expect(imageSize(photo as Image)).toEqual({ width: 4284, height: 5712 });
+    expect(imageSize(undefined)).toBeUndefined();
   });
 });

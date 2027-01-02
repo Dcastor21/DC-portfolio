@@ -1,22 +1,25 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: "class",
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx}",
-    "./pages/**/*.{js,ts,jsx,tsx}",
-    "./components/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./pages/**/*.{js,ts,jsx,tsx}", "./components/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        lightGreen: "#68B2A0",
-        darkGreen: "#2C6975",
-        lightBackground: "#F8F8F8",
-        darkBackground: "#22262D",
-        darkBlack: "#000000",
-        grayColor: "#22262D",
+        night: {
+          deep: "#0C1630", // top of the hero sky
+          DEFAULT: "#101B3B", // page background
+          panel: "#14213D", // panels, and text on amber
+          raised: "#22345F",
+        },
+        ink: "#EEF2FA",
+        muted: "#B3C0DA",
+        line: "#3D507E",
+        amber: "#FFC857",
+        sunrise: "#FFD27A", // top of the footer sky
+      },
+      fontFamily: {
+        display: ["var(--font-display)", "sans-serif"],
+        body: ["var(--font-body)", "system-ui", "sans-serif"],
       },
     },
   },
-  plugins: [require("tailwind-scrollbar")],
 };

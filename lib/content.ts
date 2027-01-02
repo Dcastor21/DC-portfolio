@@ -30,7 +30,8 @@ const queries = {
   skills: groq`*[_type == "skill"]`,
   projects: groq`*[_type == "project"] | order(coalesce(order, 0) asc, dateStarted desc) {
     ...,
-    technologies[]->
+    technologies[]->,
+    "videoUrl": video.asset->url
   }`,
   socials: groq`*[_type == "social"]`,
   certifications: groq`*[_type == "certification"] | order(featured desc, dateIssued desc)`,

@@ -21,13 +21,14 @@ export default {
       name: 'badgeImage',
       title: 'Badge image',
       type: 'image',
-      description: 'Upload the badge PNG. Transparent background at 340x340 or larger works best.',
+      description: 'Only shown here in the editor. The site links to the credential by name.',
       options: {
         hotspot: false,
       },
     },
     {
       name: 'badgeImageUrl',
+      hidden: true, // Badge images aren't part of the current design.
       title: 'Badge image URL',
       type: 'url',
       description:
@@ -38,7 +39,7 @@ export default {
       title: 'Verification URL',
       type: 'url',
       description:
-        'Public link that proves the credential — the Credly badge page, Microsoft Learn transcript, Coursera certificate, etc. This is what makes the badge worth showing.',
+        'Public link that proves the credential — the Credly badge page, Microsoft Learn transcript, Coursera certificate, etc.',
       validation: (Rule) => Rule.required().uri({scheme: ['https']}),
     },
     {
@@ -84,6 +85,7 @@ export default {
     },
     {
       name: 'skills',
+      hidden: true, // Not shown in the current design.
       title: 'Related skills',
       type: 'array',
       description: 'Optional. Shown as small pills beneath the badge (first three).',

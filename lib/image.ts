@@ -1,6 +1,8 @@
-import { urlFor } from "../sanity";
-import type { Skill, Technology } from "../typings";
+import createImageUrlBuilder from "@sanity/image-url";
+import { sanityConfig } from "../config/sanity";
+import type { Image } from "../typings";
 
+const builder = createImageUrlBuilder(sanityConfig);
 const FALLBACK = "/placeholder.svg";
 
 /**
@@ -14,13 +16,14 @@ export function imageUrl(source: unknown, displayWidth: number): string {
   if (typeof source === "string") return source;
 
   try {
-    return urlFor(source).width(displayWidth * 2).fit("max").auto("format").url() ?? FALLBACK;
+    return builder.image(source).width(displayWidth * 2).fit("max").auto("format").url() ?? FALLBACK;
   } catch {
     return FALLBACK;
   }
 }
 
-/** Icon for a skill: its devicon if one is set in Sanity, else its image. */
-export function techIconUrl(tech: Skill | Technology, displayWidth: number): string {
-  return tech.devicon ? `/devicons/${tech.devicon}.svg` : imageUrl(tech.image, displayWidth);
+/** Pixel size from a Sanity image reference, so the browser can reserve space. */
+export function imageSize(image?: Image): { width: number; height: number } | undefined {
+  const match = image?.asset?._ref.match(/-(\d+)x(\d+)-\w+$/);
+  return match ? { width: Number(match[1]), height: Number(match[2]) } : undefined;
 }

@@ -5,7 +5,7 @@ interface SanityBody {
     _updatedAt: string;
 }
 
-interface Image {
+export interface Image {
     _type: 'image';
     asset: {
         _ref: string;
@@ -19,6 +19,11 @@ export interface PageInfo extends SanityBody {
     backgroundInformation: string;
     /** NEW — bullets under the resume's Professional Summary paragraph. */
     summaryHighlights?: string[];
+    /** Homepage wording. Empty fields fall back to config/site.ts. */
+    headlineStart?: string;
+    headlinePhrases?: string[];
+    intro?: string;
+    closingLine?: string;
     email: string;
     role: string;
     heroImage: Image;
@@ -67,6 +72,29 @@ export interface Experience extends SanityBody {
     technologies: Technology[];
 }
 
+/** One recorded question to an AI app, shown step by step. */
+export interface AnswerReplay {
+    question?: string;
+    recordedOn?: string;
+    steps?: { _key: string; name?: string; time?: string; detail?: string; evidence?: string }[];
+    totalTime?: string;
+}
+
+export interface ProjectResult {
+    _key: string;
+    value: string;
+    label: string;
+    note?: string;
+}
+
+export interface CaseStudySection {
+    _key: string;
+    heading: string;
+    body?: string;
+    image?: Image;
+    imageAlt?: string;
+}
+
 export interface Project extends SanityBody {
     _type: 'project';
     title: string;
@@ -74,6 +102,17 @@ export interface Project extends SanityBody {
     status?: 'complete' | 'in-progress';
     /** NEW — e.g. "Developer", shown next to the title on the resume. */
     role?: string;
+    /** What the project achieved, in one line. */
+    headline?: string;
+    slug?: { current?: string };
+    scene?: string;
+    imageAlt?: string;
+    /** Resolved from the uploaded file in lib/content.ts. */
+    videoUrl?: string | null;
+    results?: ProjectResult[];
+    replay?: AnswerReplay;
+    caseStudy?: CaseStudySection[];
+    team?: string;
     linkToBuild?: string;
     /** Public source repository. */
     linkToRepo?: string;

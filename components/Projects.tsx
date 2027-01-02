@@ -1,101 +1,131 @@
-import { motion } from "framer-motion";
-import React from "react";
-import { imageUrl, techIconUrl } from "../lib/image";
-import { Project } from "../typings";
+import { isWideCard, paragraphs, projectScene } from "../lib/projects";
+import type { Project } from "../typings";
+import ProjectLinks from "./ProjectLinks";
+import ProjectProof, { hasProof } from "./ProjectProof";
+import ProjectResults from "./ProjectResults";
+import SceneImage from "./SceneImage";
 
-type Props = { projects: Project[] };
+function Summary({ project, className = "" }: { project: Project; className?: string }) {
+  const [first, ...rest] = paragraphs(project.summary);
 
-export default function Projects({ projects }: Props) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
-      className=" h-screen relative flex overflow-hidden flex-col text-left md:flex-row max-w-full justify-evenly mx-auto items-center z-0"
-    >
-      <h3 className="absolute top-20 md:top-24 uppercase tracking-[20px] text-gray-500 text-xl md:text-2xl">
-        Projects
+    <div className={`space-y-4 ${className}`}>
+      {(first || project.headline) && (
+        <p>
+          {/* Without a result headline, the name is already the heading. */}
+          {project.headline && <strong>{project.title.trim()}. </strong>}
+          {first}
+        </p>
+      )}
+      {rest.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+    </div>
+  );
+}
+
+function InProgressTag({ project }: { project: Project }) {
+  if (project.status !== "in-progress") return null;
+  return <p className="mb-3 w-fit bg-night-raised px-3 py-1 text-base font-semibold">In progress</p>;
+}
+
+function LeadProject({ project }: { project: Project }) {
+  const tools = project.technologies?.map((tool) => tool.title).join(", ");
+
+  return (
+    <article>
+      <InProgressTag project={project} />
+      <h3 className="display max-w-[24ch] text-[clamp(34px,4.8vw,70px)] leading-[1.03] tracking-[-0.025em]">
+        {project.headline || project.title.trim()}
       </h3>
+      <Summary project={project} className="mb-9 mt-5 max-w-[62ch] text-xl" />
 
-      <div className="relative w-full flex overflow-x-scroll overflow-y-hidden snap-x snap-mandatory z-20 scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-darkGreen/80">
-        {projects?.map((project, i) => (
-          <div
-            key={project._id}
-            className="w-screen flex-shrink-0 snap-center flex flex-col space-y-5 items-center justify-center p-10 md:p-44 h-screen"
-          >
-            {project.image && (
-              <motion.img
-                initial={{ y: -100, opacity: 0 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.2 }}
-                viewport={{ once: true }}
-                className=" h-28 xl:h-80 md:h-72 object-contain"
-                src={imageUrl(project?.image, 700)}
-                alt={`Screenshot of ${project.title}`}
-                loading="lazy"
-              />
-            )}
-
-            <div className="space-y-5 md:space-y-10 px-0 md:px-10 max-w-6xl">
-              <h4 className="text-lg md:text-2xl lg:text-4xl font-semibold text-center">
-                <span className="underline decoration-darkGreen/50">
-                  Project {i + 1}:
-                </span>{" "}
-                {project?.title}
-              </h4>
-              {project.status === "in-progress" && (
-                <p className="mx-auto w-fit rounded-full bg-white px-3 py-1 text-sm font-medium text-darkGreen">
-                  In progress
-                </p>
-              )}
-              <div className="flex items-center space-x-2 justify-center ">
-                {project?.technologies?.map((technology) => (
-                  <img
-                    key={technology._id}
-                    className="h-10 w-10 rounded-full object-cover"
-                    src={techIconUrl(technology, 40)}
-                    alt={technology.title}
-                    loading="lazy"
-                  />
-                ))}
-              </div>
-
-              <p className="text-sm md:text-md lg:text-lg text-justify ">
-                {project?.summary}
-              </p>
-
-              {(project.linkToBuild || project.linkToRepo) && (
-                <div className="flex justify-center gap-3">
-                  {project.linkToBuild && (
-                    <a
-                      href={project.linkToBuild}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Live demo of ${project.title}`}
-                      className="rounded-full border border-darkGreen bg-darkGreen px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-darkGreen/90"
-                    >
-                      Live demo
-                    </a>
-                  )}
-                  {project.linkToRepo && (
-                    <a
-                      href={project.linkToRepo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Source code for ${project.title}`}
-                      className="rounded-full border border-darkGreen bg-white px-5 py-2 text-sm font-medium text-darkGreen transition-colors hover:bg-lightBackground"
-                    >
-                      View code
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
+      {hasProof(project) && (
+        <div className="relative overflow-hidden px-[clamp(12px,6vw,88px)] pb-[clamp(72px,11vw,168px)] pt-[clamp(20px,5vw,72px)]">
+          <SceneImage scene={projectScene(project, 0)} className="!object-[40%_100%]" />
+          <div className="relative shadow-[0_28px_60px_rgba(12,22,48,.45)]">
+            <ProjectProof project={project} />
           </div>
-        ))}
-      </div>
+        </div>
+      )}
 
-      <div className="w-full absolute top-[20%] md:top-[30%] bg-darkGreen/40 left-0 h-[500px] -skew-y-12"></div>
-    </motion.div>
+      <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-1">
+        <ProjectLinks project={project} />
+        {tools && <span className="text-muted">{tools}</span>}
+      </div>
+      {project.results && project.results.length > 0 && (
+        <div className="mt-8">
+          <ProjectResults results={project.results} />
+        </div>
+      )}
+    </article>
+  );
+}
+
+function ProjectCard({ project, index, wide }: { project: Project; index: number; wide: boolean }) {
+  return (
+    <article className={`min-w-0 ${wide ? "md:col-span-2" : ""}`}>
+      <div
+        className={`relative flex items-center justify-center overflow-hidden p-[8%] ${
+          wide ? "aspect-[4/3] md:aspect-[2/1]" : "aspect-[4/3]"
+        }`}
+      >
+        <SceneImage scene={projectScene(project, index)} />
+        {hasProof(project) && (
+          <div
+            className={`relative w-full shadow-[0_24px_48px_rgba(12,22,48,.38)] ${
+              wide ? "max-w-[66%] max-md:max-w-none" : ""
+            }`}
+          >
+            <ProjectProof project={{ ...project, replay: undefined }} />
+          </div>
+        )}
+      </div>
+      <div className="mt-6">
+        <InProgressTag project={project} />
+        <h3
+          className={`display leading-[1.08] tracking-[-0.02em] ${
+            wide ? "text-[clamp(28px,3.4vw,48px)]" : "text-[clamp(26px,2.6vw,36px)]"
+          }`}
+        >
+          {project.headline || project.title.trim()}
+        </h3>
+        <Summary project={project} className="mt-2.5 max-w-[58ch]" />
+        <div className="mt-1.5 flex flex-wrap gap-x-7">
+          <ProjectLinks project={project} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** The first project in Sanity leads. The rest share a grid below it. */
+export default function Projects({ projects }: { projects: Project[] }) {
+  const [lead, ...others] = projects;
+  if (!lead) return null;
+
+  return (
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="page-width py-[clamp(40px,5vw,72px)]"
+    >
+      <h2 id="projects-heading" className="sr-only">
+        Projects
+      </h2>
+      <LeadProject project={lead} />
+      {others.length > 0 && (
+        <div className="mt-[clamp(64px,8vw,120px)] grid gap-x-12 gap-y-[clamp(48px,5vw,72px)] md:grid-cols-2">
+          {others.map((project, i) => (
+            <ProjectCard
+              key={project._id}
+              project={project}
+              index={i + 1}
+              wide={isWideCard(i, others.length)}
+            />
+          ))}
+        </div>
+      )}
+    </section>
   );
 }

@@ -11,6 +11,7 @@ export default {
     {
       name: 'companyImage',
       title: 'CompanyImage',
+      description: 'Only shown here in the editor.',
       type: 'image',
       options: {
         hotspot: true,
@@ -32,7 +33,8 @@ export default {
       // NEW — the one-line role summary under the title/location row.
       name: 'description',
       title: 'Role description',
-      description: 'Optional one-line summary shown under the title/location row on the resume.',
+      description:
+        'Optional short summary. Shown on the resume, and on the homepage in place of the first two points.',
       type: 'text',
     },
     {

@@ -1,14 +1,8 @@
-import createImageUrlBuilder from "@sanity/image-url";
 import { createClient } from "@sanity/client";
+import { sanityConfig } from "./config/sanity";
 
-export const config = {
-  projectId: "hnupxss3",
-  dataset: "production",
+export const sanityClient = createClient({
+  ...sanityConfig,
   apiVersion: "2023-05-03",
   useCdn: process.env.NODE_ENV === "production",
-};
-
-export const sanityClient = createClient(config);
-
-export const urlFor = (source: any) =>
-  createImageUrlBuilder(config).image(source);
+});

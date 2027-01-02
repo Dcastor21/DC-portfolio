@@ -11,16 +11,15 @@ export default {
     },
     {
       name: 'devicon',
+      hidden: true, // Icons and progress bars aren't part of the current design.
       title: 'Devicon slug',
       description: 'Optional devicons.io slug used for the portfolio icon, e.g. react or nextjs.',
       type: 'string',
     },
     {
-      // NEW — groups skills into the resume's "Languages / AI & ML / Cloud &
-      // DevOps / Databases / Frontend / Backend" lines. The portfolio's
-      // progress-bar view can ignore this field entirely.
       name: 'category',
-      title: 'Resume category',
+      title: 'Category',
+      description: 'Groups skills on the homepage and resume. Skills without one go under "Other".',
       type: 'string',
       options: {
         list: [
@@ -35,6 +34,7 @@ export default {
     },
     {
       name: 'progress',
+      hidden: true, // Icons and progress bars aren't part of the current design.
       title: 'Progress',
       type: 'number',
       description: 'Progress of skill from 0 to 100%. Used only by the portfolio progress bars.',
@@ -42,6 +42,7 @@ export default {
     },
     {
       name: 'image',
+      hidden: true, // Icons and progress bars aren't part of the current design.
       title: 'Image',
       description: 'Used only by the portfolio progress bars.',
       type: 'image',

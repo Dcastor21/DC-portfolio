@@ -3,31 +3,27 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "npm run icons && next dev",
-    "build": "npm run icons && next build",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "studio": "cd sanity && npx sanity dev",
-    "icons": "node scripts/split-devicons.mjs",
     "test": "vitest run"
   },
   "dependencies": {
-    "@heroicons/react": "^2.0.13",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "@fontsource-variable/instrument-sans": "^6.0.1",
     "@sanity/client": "^7.28.0",
     "@sanity/image-url": "^1.0.1",
     "@sparticuz/chromium": "^149.0.0",
     "@vercel/analytics": "^1.1.1",
     "docx": "^9.7.1",
-    "framer-motion": "^7.6.4",
     "groq": "^4.22.1",
     "next": "^15.5.31",
     "puppeteer-core": "^25.7.0",
     "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-hook-form": "^7.39.3",
-    "react-simple-typewriter": "^4.0.5",
-    "react-social-icons": "^5.15.0"
+    "react-dom": "18.2.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -37,7 +33,6 @@
     "eslint": "^8.57.1",
     "eslint-config-next": "^15.5.31",
     "postcss": "^8.4.18",
-    "tailwind-scrollbar": "^2.0.1",
     "tailwindcss": "^3.2.1",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"

@@ -95,14 +95,14 @@ export default function Resume({
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download, not a page route */}
         <a
           href="/api/resume.pdf"
-          className="rounded-md bg-darkGreen px-4 py-2 text-sm font-medium text-white hover:bg-darkGreen/90"
+          className="rounded-md bg-night px-4 py-2 text-sm font-medium text-white hover:bg-night/90"
         >
           Download PDF
         </a>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download, not a page route */}
         <a
           href="/api/resume.docx"
-          className="rounded-md border border-darkGreen px-4 py-2 text-sm font-medium text-darkGreen hover:bg-darkGreen/10"
+          className="rounded-md border border-night px-4 py-2 text-sm font-medium text-night hover:bg-night/10"
         >
           Download Word
         </a>

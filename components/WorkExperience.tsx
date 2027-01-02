@@ -1,35 +1,60 @@
-import { motion } from "framer-motion";
-import React from "react";
-import { Experience } from "../typings";
-import ExperienceCard from "./ExperienceCard";
+import { siteConfig } from "../config/site";
+import { imageUrl } from "../lib/image";
+import { formatDateRange } from "../lib/resume-format";
+import type { Experience, Image } from "../typings";
 
-type Props = { experiences: Experience[] };
+/** The full list is on the resume, so the homepage keeps to the top points. */
+const MAX_POINTS = 2;
 
-export default function WorkExperience({ experiences }: Props) {
+type Props = { experiences: Experience[]; photo?: Image };
+
+export default function WorkExperience({ experiences, photo }: Props) {
+  if (experiences.length === 0) return null;
+
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
-      className="h-screen  flex relative overflow-hidden flex-col text-left md:flex-row max-w-full px-10 justify-evenly mx-auto items-center"
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="page-width flex flex-wrap gap-x-16 gap-y-8 py-[clamp(40px,5vw,72px)]"
     >
-      <h3 className="absolute top-20 md:top-24 uppercase tracking-[20px] text-gray-500 text-xl md:text-2xl">
-        Experience
-      </h3>
-
-      {/* Experience cards */}
-      <div className="w-screen h-3/4 md:h-2/3 md:w-full text-left pb-5 md:pb-10 flex space-x-5 overflow-x-scroll p-10 snap-x snap-mandatory scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-darkGreen/80">
-        {experiences
-          ?.slice() // make a shallow copy so we don't mutate the original array
-          .sort(
-            (a, b) =>
-              new Date(b.dateStarted).getTime() -
-              new Date(a.dateStarted).getTime()
-          )
-          .map((experience) => (
-            <ExperienceCard key={experience._id} experience={experience} />
-          ))}
+      <div className="flex flex-[1_1_260px] flex-col gap-7">
+        <h2 id="experience-heading" className="section-title">
+          Experience
+        </h2>
+        {photo && (
+          <img
+            src={imageUrl(photo, 280)}
+            alt={`Portrait of ${siteConfig.name}`}
+            width={280}
+            height={350}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/5] h-auto w-[clamp(160px,19.5vw,280px)] object-cover"
+          />
+        )}
       </div>
-    </motion.div>
+
+      <div className="flex min-w-0 flex-[3_1_420px] flex-col gap-10">
+        {experiences.map((job) => (
+          <article key={job._id} className="max-w-[64ch]">
+            <h3 className="text-[22px] font-bold leading-[1.3]">
+              {job.jobTitle.trim()}, {job.company.trim()}
+            </h3>
+            <p className="mb-2.5 mt-0.5 text-muted">
+              {formatDateRange(job.dateStarted, job.dateEnded, job.isCurrentlyWorkingHere)}
+            </p>
+            {job.description ? (
+              <p>{job.description}</p>
+            ) : (
+              <ul className="list-disc space-y-2 pl-5 marker:text-amber">
+                {job.points?.slice(0, MAX_POINTS).map((point) => (
+                  <li key={point}>{point.trim()}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
